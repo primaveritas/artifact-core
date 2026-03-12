@@ -1,3 +1,33 @@
+/*
+Prima Veritas Artifact Engine
+Module: CSV Contract Enforcement
+
+Description:
+Implements the canonical CSV contract for artifact generation.
+
+Responsibilities:
+• enforce exact header structure
+• validate column ordering
+• normalize line endings
+• remove trailing blank lines
+• enforce UTF-8 BOM stripping
+• trim outer whitespace
+• validate required fields and length limits
+• canonicalize timestamps
+• assign deterministic row_index
+
+Failure Philosophy:
+Invalid input fails hard with explicit validation errors.
+
+Deterministic Guarantees:
+• strict header matching
+• no implicit parsing
+• stable row indexing
+• deterministic record mapping
+
+Artifact Core Version: 1.0.0
+*/
+
 import { canonicalizeTimestamp } from "../normalize/timestamp.mjs";
 
 export const CSV_CONTRACT_VERSION = "1.0.0";

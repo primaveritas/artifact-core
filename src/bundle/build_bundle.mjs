@@ -1,14 +1,33 @@
+/*
+Prima Veritas Artifact Engine
+Module: Artifact Bundle Builder
+
+Description:
+Constructs the canonical artifact bundle returned by the artifact engine.
+
+Responsibilities:
+• render deterministic JSONL ledger
+• compute SHA-256 artifact hash
+• construct manifest metadata
+• produce structured verification report
+
+Outputs:
+manifest
+events.jsonl
+verify_report
+
+Deterministic guarantees:
+• stable JSON field ordering
+• LF-only JSONL rendering
+• no trailing newline
+• artifact hash computed from canonical events.jsonl
+
+Artifact Core Version: 1.0.0
+*/
+
 import { sha256 } from "../hash/sha256.mjs";
 
-/**
- * Render canonical JSONL
- *
- * Rules:
- * - UTF-8 string
- * - LF only
- * - No trailing newline
- * - Exactly N lines for N events
- */
+import { sha256 } from "../hash/sha256.mjs";
 
 export function renderJsonl(records) {
   if (!Array.isArray(records)) {

@@ -1,13 +1,25 @@
-/**
- * Canonicalize ISO 8601 timestamp to UTC.
- *
- * Rules:
- * - Must include timezone (Z or ±HH:MM)
- * - Must include seconds
- * - Milliseconds preserved if present
- * - Reject ambiguous formats
- * - Reject locale formats
- */
+/*
+Prima Veritas Artifact Engine
+Module: Timestamp Canonicalization
+
+Description:
+Validates and canonicalizes ISO 8601 timestamps to canonical UTC format.
+
+Responsibilities:
+• enforce ISO 8601 timestamp structure
+• require explicit timezone information
+• reject ambiguous or locale-based formats
+• preserve millisecond precision if provided
+• convert timestamps to canonical UTC representation
+
+Deterministic Guarantees:
+• strict format validation
+• stable UTC output format
+• identical canonical output for identical logical timestamps
+• no implicit timezone assumptions
+
+Artifact Core Version: 1.0.0
+*/
 
 const ISO_REGEX =
   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/;

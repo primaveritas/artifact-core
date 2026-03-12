@@ -1,18 +1,24 @@
-/**
- * Deterministic ordering layer.
- *
- * Input:
- *   Array of validated records from csv_contract
- *
- * Output:
- *   Deterministically ordered array
- *
- * Rules:
- *   - Stable comparator
- *   - Explicit timestamp comparison
- *   - Original row_index used only as tie-breaker
- *   - Canonical row_index reassigned after sort
- */
+/*
+Prima Veritas Artifact Engine
+Module: Deterministic Record Ordering
+
+Description:
+Implements canonical event ordering for artifact generation.
+
+Responsibilities:
+• perform deterministic sorting of validated records
+• compare canonical UTC timestamps explicitly
+• use original row_index as a stable tie-breaker
+• reassign canonical row_index after sorting
+
+Deterministic Guarantees:
+• stable comparator
+• explicit ordering rules
+• no locale or runtime-dependent sorting behavior
+• reproducible ordering across environments
+
+Artifact Core Version: 1.0.0
+*/
 
 export function sortRecordsDeterministically(records) {
   if (!Array.isArray(records)) {

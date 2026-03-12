@@ -1,3 +1,29 @@
+/*
+Prima Veritas Artifact Engine
+Module: CLI Transport Surface
+
+Description:
+Command-line interface used to generate deterministic artifact bundles
+from CSV event logs.
+
+Responsibilities:
+• read CSV input as UTF-8
+• invoke the artifact engine
+• package the deterministic artifact bundle
+• produce a byte-stable ZIP archive
+• print artifact metadata to stdout
+
+Deterministic ZIP constraints:
+• STORE mode (no compression)
+• fixed epoch timestamp
+• fixed file ordering
+• no extended metadata
+
+The CLI does not implement deterministic logic.
+All validation, normalization, sorting, and hashing occur in the artifact engine.
+
+Artifact Core Version: 1.0.0
+*/
 
 import fs from "fs";
 import path from "path";
