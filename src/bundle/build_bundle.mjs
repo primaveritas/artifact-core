@@ -27,8 +27,6 @@ Artifact Core Version: 1.0.0
 
 import { sha256 } from "../hash/sha256.mjs";
 
-import { sha256 } from "../hash/sha256.mjs";
-
 export function renderJsonl(records) {
   if (!Array.isArray(records)) {
     throw new TypeError("renderJsonl: array required");
