@@ -14,13 +14,23 @@ The artifact engine enforces strict deterministic behavior.
 
 Identical input produces:
 
-- identical event ordering
-- identical JSONL ledger
-- identical artifact bundle
-- identical verification hash
-- identical ZIP archive bytes
+- identical event ordering  
+- identical JSONL ledger  
+- identical artifact bundle  
+- identical verification hash  
+- identical ZIP archive bytes  
 
 There is no randomness, implicit parsing, or silent mutation.
+
+---
+
+## Design Scope
+
+This repository defines a deterministic artifact generation engine with fixed, versioned behavior.
+
+It is not a general-purpose framework and is not designed for extension via pull requests.
+
+Changes to core behavior require explicit version increments.
 
 ---
 
@@ -28,6 +38,7 @@ There is no randomness, implicit parsing, or silent mutation.
 
 From the repository root:
 
+```bash
 node src/cli/pv_artifact.mjs examples/sample.csv
 
 Example output:
@@ -35,11 +46,7 @@ Example output:
 Artifact hash: <sha256>
 Event count: <n>
 Output: bundle.zip
-
----
-
-## CLI Usage
-
+CLI Usage
 pv-artifact <input.csv> [--out <output.zip>]
 
 Example:
@@ -48,15 +55,12 @@ node src/cli/pv_artifact.mjs examples/sample.csv --out artifact.zip
 
 The CLI performs:
 
-1. CSV contract validation
-2. deterministic normalization
-3. canonical event ordering
-4. artifact bundle generation
-5. SHA-256 verification
-
----
-
-## Artifact Bundle Structure
+CSV contract validation
+deterministic normalization
+canonical event ordering
+artifact bundle generation
+SHA-256 verification
+Artifact Bundle Structure
 
 The generated ZIP archive contains:
 
@@ -64,19 +68,16 @@ manifest.json
 events.jsonl
 verify_report.json
 
-manifest.json  
+manifest.json
 Artifact metadata and verification hash.
 
-events.jsonl  
+events.jsonl
 Canonical event ledger produced by deterministic ordering.
 
-verify_report.json  
+verify_report.json
 Structured validation and integrity report.
 
----
-
-## Repository Structure
-
+Repository Structure
 src/
   contracts/       CSV contract enforcement
   normalize/       canonical normalization rules
@@ -86,10 +87,7 @@ src/
 
 tests/             deterministic test fixtures
 examples/          sample inputs
-
----
-
-## Status
+Status
 
 Artifact Core Version: 1.0.0
 
